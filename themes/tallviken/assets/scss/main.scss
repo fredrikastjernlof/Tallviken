@@ -1,6 +1,8 @@
 @use 'abstracts/variables' as v;
+@use 'base/fonts';
+@use 'base/reset';
+@use 'base/typography';
 
 body {
     background-color: v.$color-background;
-    color: v.$color-text-dark;
 }
