@@ -90,7 +90,7 @@
     --nav-icon: url('../images/icons/contact.svg');
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 768px) {
     body {
         padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
     }

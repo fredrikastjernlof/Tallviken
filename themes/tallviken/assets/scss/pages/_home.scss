@@ -1,0 +1,51 @@
+@use '../abstracts/variables' as v;
+
+.hero {
+    min-height: 80vh;
+    display: grid;
+    place-items: center;
+    padding: v.$spacing-md;
+
+    background-image: url('../images/hero.webp');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.hero-content {
+    width: min(100%, 34rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: rgba(v.$color-accent, 0.8);
+    color: v.$color-text-light;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: v.$spacing-md;
+
+    padding: clamp(1.5rem, 5vw, 3rem);
+    text-align: center;
+
+    .hero-tagline {
+        font-size: clamp(1rem, 3vw, 1.5rem);
+    }
+}
+
+.hero-logo {
+    width: 85%;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 65vh;
+        background-attachment: scroll;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero {
+        background-attachment: scroll;
+    }
+}

@@ -158,7 +158,7 @@ h4 {
   --nav-icon: url('../images/icons/contact.svg');
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 768px) {
   body {
     padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
   }
@@ -198,7 +198,7 @@ h4 {
   border-top: 1px solid #D6CFB9;
   padding: 3rem 1.5rem;
   text-align: center;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
 }
 .site-footer p::before {
   content: "";
@@ -210,12 +210,106 @@ h4 {
   margin: 0 auto 1.5rem;
 }
 
-body {
-  background-color: #E4E5DB;
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5em 1.25em;
+  border: 2px solid #D6CFB9;
+  border-radius: 2rem;
+  color: #D6CFB9;
+  font-size: clamp(0.875rem, 1vw, 1rem);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button::after {
+  content: "";
+  width: 1.2em;
+  height: 1.2em;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask: url("../images/icons/arrow-right.svg") center / contain no-repeat;
+}
+.button:hover {
+  filter: brightness(1.12);
+}
+.button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
-main {
-  min-height: 200vh;
+@media (max-width: 360px) {
+  .button {
+    font-size: 0.85rem;
+    padding: 0.35em 0.8em;
+    min-height: 2.5rem;
+    gap: 0.35em;
+    border-width: 1px;
+  }
+  .button::after {
+    width: 1em;
+    height: 1em;
+  }
+}
+.button-primary {
+  background-color: #152A38;
+}
+
+.button-accent {
+  background-color: #2F5241;
+}
+
+.hero {
+  min-height: 80vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background-image: url("../images/hero.webp");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.hero-content {
+  width: min(100%, 34rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: rgba(47, 82, 65, 0.8);
+  color: #D6CFB9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  text-align: center;
+}
+.hero-content .hero-tagline {
+  font-size: clamp(1rem, 3vw, 1.5rem);
+}
+
+.hero-logo {
+  width: 85%;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 65vh;
+    background-attachment: scroll;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    background-attachment: scroll;
+  }
+}
+body {
+  background-color: #E4E5DB;
 }
 
 /*# sourceMappingURL=main.css.map */
