@@ -1,0 +1,21 @@
+# Ignore everything by default
+/*
+
+# Project files
+!/.gitignore
+!/README.md
+
+# Custom theme
+!/themes/
+/themes/*
+!/themes/tallviken/
+
+# Custom plugin
+!/plugins/
+/plugins/*
+!/plugins/tallviken-booking/
+
+# Dependencies and system files
+node_modules/
+.DS_Store
+.env
