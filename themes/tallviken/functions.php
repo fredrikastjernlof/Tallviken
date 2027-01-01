@@ -15,3 +15,15 @@ function tallviken_enqueue_assets()
 }
 
 add_action('wp_enqueue_scripts', 'tallviken_enqueue_assets');
+
+// Configure theme features
+function tallviken_theme_setup()
+{
+    add_theme_support('title-tag');
+
+    register_nav_menus([
+        'primary' => 'Huvudmeny'
+    ]);
+}
+
+add_action('after_setup_theme', 'tallviken_theme_setup');
