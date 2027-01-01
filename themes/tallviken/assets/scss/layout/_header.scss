@@ -99,6 +99,7 @@
     .admin-bar .main-navigation {
         position: fixed;
         top: auto;
+        border-top: 1px solid v.$color-text-light;
         bottom: 0;
         left: 0;
         padding-bottom: env(safe-area-inset-bottom, 0px);
