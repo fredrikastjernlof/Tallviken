@@ -1,6 +1,6 @@
 {
     "key": "group_6b38260762b62",
-    "title": "Startsida - Hero",
+    "title": "Startsida",
     "fields": [
         {
             "key": "field_6b3826071a9cc",
@@ -8,7 +8,7 @@
             "name": "hero_image",
             "aria-label": "",
             "type": "image",
-            "instructions": "",
+            "instructions": "Välj en bild som visas som startsidans stora bakgrundsbild. Använd JPEG eller PNG.",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {
@@ -34,7 +34,7 @@
             "name": "hero_tagline",
             "aria-label": "",
             "type": "text",
-            "instructions": "",
+            "instructions": "Ange den slogan som du vill ska visas under logotypen i heron.",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {
@@ -55,7 +55,7 @@
             "name": "hero_button",
             "aria-label": "",
             "type": "link",
-            "instructions": "",
+            "instructions": "Ange knappens text och vilken sida den ska länka till. Lämna tomt om ingen knapp ska visas.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -65,6 +65,48 @@
             },
             "return_format": "array",
             "allow_in_bindings": 0
+        },
+        {
+            "key": "field_6b3834c6ed31f",
+            "label": "Introduktionsrubrik",
+            "name": "intro_heading",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Ange den rubrik som visas ovanför introduktionstexten på startsidan.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Välkommen till Tallviken Gård",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6b3835d5ed320",
+            "label": "Introduktionstext",
+            "name": "intro_text",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Skriv en kort presentation av gården och verksamheten. Använd gärna styckeindelning för bättre läsbarhet.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Tallvikens gård är en familjeägd gård i Värmland som har funnits i familjen i tre generationer. Gården ligger vid en mindre insjö, omgiven av tallskog.\r\n\r\nHär erbjuder vi småskaliga, personliga semesterupplevelser med närhet till naturen, djuren och livet på landet. Vi driver en verksamhet som kombinerar traditionell svensk landsbygdsidyll med modern komfort.",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": "",
+            "placeholder": "",
+            "new_lines": ""
         }
     ],
     "location": [
@@ -88,5 +130,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1798842305
+    "modified": 1798846484
 }

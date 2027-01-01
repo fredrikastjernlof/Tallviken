@@ -49,3 +49,21 @@
         background-attachment: scroll;
     }
 }
+
+.home-intro {
+    padding: 3rem 1.5rem;
+
+    &__content {
+        max-width: 40rem;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    h1 {
+        margin-bottom: 1.5rem;
+    }
+
+    p+p {
+        margin-top: 1rem;
+    }
+}

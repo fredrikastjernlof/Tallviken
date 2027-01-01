@@ -308,6 +308,21 @@ h4 {
     background-attachment: scroll;
   }
 }
+.home-intro {
+  padding: 3rem 1.5rem;
+}
+.home-intro__content {
+  max-width: 40rem;
+  margin: 0 auto;
+  text-align: center;
+}
+.home-intro h1 {
+  margin-bottom: 1.5rem;
+}
+.home-intro p + p {
+  margin-top: 1rem;
+}
+
 body {
   background-color: #E4E5DB;
 }
