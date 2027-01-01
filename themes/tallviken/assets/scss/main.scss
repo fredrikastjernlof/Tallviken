@@ -2,6 +2,7 @@
 @use 'base/fonts';
 @use 'base/reset';
 @use 'base/typography';
+@use 'layout/header';
 
 body {
     background-color: v.$color-background;

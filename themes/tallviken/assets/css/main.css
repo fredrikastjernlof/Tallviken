@@ -75,6 +75,122 @@ h4 {
   font-size: 1.5rem;
 }
 
+.site-header {
+  background-color: #152A38;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 1.5rem;
+}
+
+.site-logo {
+  display: block;
+  width: 15rem;
+  max-width: 80%;
+  margin-bottom: 1.5rem;
+}
+
+.main-navigation {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #152A38;
+}
+.main-navigation .nav-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.main-navigation .nav-list a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.75em 1.25em;
+  color: #D6CFB9;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 0.25rem 0.25rem 0 0;
+}
+.main-navigation .nav-list a::before {
+  content: "";
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask: var(--nav-icon) center / contain no-repeat;
+}
+.main-navigation .nav-list a:hover, .main-navigation .nav-list a:focus-visible, .main-navigation .nav-list a[aria-current=page] {
+  background-color: #E4E5DB;
+  color: #152A38;
+}
+.main-navigation .nav-list a[aria-current=page] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.admin-bar .main-navigation {
+  top: var(--wp-admin--admin-bar--height, 32px);
+}
+
+.nav-home {
+  --nav-icon: url('../images/icons/home.svg');
+}
+
+.nav-accommodation {
+  --nav-icon: url('../images/icons/accommodation.svg');
+}
+
+.nav-activities {
+  --nav-icon: url('../images/icons/activities.svg');
+}
+
+.nav-about {
+  --nav-icon: url('../images/icons/about.svg');
+}
+
+.nav-contact {
+  --nav-icon: url('../images/icons/contact.svg');
+}
+
+@media (max-width: 48rem) {
+  body {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+  .main-navigation,
+  .admin-bar .main-navigation {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .main-navigation .nav-list {
+    flex-wrap: nowrap;
+  }
+  .main-navigation .nav-list li {
+    flex: 1;
+    min-width: 0;
+  }
+  .main-navigation .nav-list a {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.5rem 0.125rem;
+    min-height: 4.5rem;
+    font-size: 0.8rem;
+    text-align: center;
+    border-radius: 0;
+  }
+  .main-navigation .nav-list a::before {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
 body {
   background-color: #E4E5DB;
 }

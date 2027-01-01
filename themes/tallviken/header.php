@@ -16,7 +16,8 @@
                 alt="Tallviken Gård">
         </a>
 
-        <nav class="main-navigation" aria-label="Huvudmeny">
+    </header>
+    <nav class="main-navigation" aria-label="Huvudmeny">
             <?php
             wp_nav_menu([
                 'theme_location' => 'primary',
@@ -26,4 +27,3 @@
             ]);
             ?>
         </nav>
-    </header>
