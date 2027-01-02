@@ -51,7 +51,7 @@
         },
         {
             "key": "field_6b3827091a9ce",
-            "label": "Knapp",
+            "label": "Heroknapp",
             "name": "hero_button",
             "aria-label": "",
             "type": "link",
@@ -212,6 +212,169 @@
             "bidirectional": 0,
             "ui": 1,
             "bidirectional_target": []
+        },
+        {
+            "key": "field_6b38572469dd7",
+            "label": "Aktivitetssektion",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Här redigerar du den bildsektion som presenterar gårdens aktiviteter på startsidan. Själva aktiviteterna hanteras separat under Utbud → Aktiviteter.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_6b38576369dd8",
+            "label": "Bakgrundsbild för aktivitetssektion",
+            "name": "activities_image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Välj en bild i JPEG- eller PNG-format som t.ex. representerar gårdens naturupplevelser.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "allow_in_bindings": 0,
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_6b3857c969dd9",
+            "label": "Aktivitetsrubrik",
+            "name": "activities_heading",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Ange den rubrik som du vill ska visas i cirkeln framför bakgrundsbilden.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Upptäck våra aktiviteter",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6b38582069dda",
+            "label": "Aktivitetsbeskrivning",
+            "name": "activities_description",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Skriv en kort, inspirerande presentation av gårdens aktiviteter.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Upplev tallskogen från hästryggen, paddla över en spegelblank sjö eller njut av värmen i vår vedeldade bastu. Här finns upplevelser för både äventyrslystna och dig som bara vill koppla av. Du bestämmer takten.",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 4,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6b38585e69ddb",
+            "label": "Aktivitetsknapp",
+            "name": "activities_button",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Ange knappens text och vilken sida den ska länka till. Lämna tomt om ingen knapp ska visas.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_6b385c88eab60",
+            "label": "Nyheter",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "De två senast publicerade nyheterna visas automatiskt på startsidan. Nyheter skapas och redigeras separat under Innehåll → Nyheter.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_6b385ca9eab61",
+            "label": "Nyhetsrubrik",
+            "name": "news_heading",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Ange rubriken som visas ovanför nyheterna på startsidan.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6b385ce9eab62",
+            "label": "Nyhetsintroduktion",
+            "name": "news_intro",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Ange en kort introduktion till nyhetssektionen. Lämna tomt om ingen introduktion ska visas.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Här delar vi med oss av vad som händer på gården!",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 2,
+            "placeholder": "",
+            "new_lines": ""
         }
     ],
     "location": [
@@ -235,5 +398,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1798850533
+    "modified": 1798856000
 }

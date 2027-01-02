@@ -30,6 +30,7 @@ add_action('wp_enqueue_scripts', 'tallviken_enqueue_assets');
 function tallviken_theme_setup()
 {
     add_theme_support('title-tag');
+    add_theme_support('post-thumbnails');
 
     register_nav_menus([
         'primary' => 'Huvudmeny'

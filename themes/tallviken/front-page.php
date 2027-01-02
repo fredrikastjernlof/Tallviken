@@ -4,6 +4,8 @@
 $hero_image = get_field('hero_image');
 $hero_tagline = get_field('hero_tagline');
 $hero_button = get_field('hero_button');
+$hero_image_url = wp_get_attachment_image_url($hero_image, 'full');
+
 $intro_heading = get_field('intro_heading');
 $intro_text = get_field('intro_text');
 $puff_ids = [
@@ -11,8 +13,22 @@ $puff_ids = [
     get_field('puff_center'),
     get_field('puff_right')
 ];
+$activities_image = get_field('activities_image');
+$activities_image_url = wp_get_attachment_image_url($activities_image, 'full');
+$activities_heading = get_field('activities_heading');
+$activities_description = get_field('activities_description');
+$activities_button = get_field('activities_button');
 
-$hero_image_url = wp_get_attachment_image_url($hero_image, 'full');
+$news_heading = get_field('news_heading');
+$news_intro = get_field('news_intro');
+
+$news_posts = get_posts([
+    'post_type' => 'post',
+    'post_status' => 'publish',
+    'numberposts' => 2,
+    'orderby' => 'date',
+    'order' => 'DESC'
+]);
 ?>
 
 <main id="main-content">
@@ -31,7 +47,7 @@ $hero_image_url = wp_get_attachment_image_url($hero_image, 'full');
             </p>
 
             <?php if (!empty($hero_button['url']) && !empty($hero_button['title'])) : ?>
-                <a class="button button-primary"
+                <a class="button button-accent"
                     href="<?php echo esc_url($hero_button['url']); ?>">
                     <?php echo esc_html($hero_button['title']); ?>
                 </a>
@@ -75,7 +91,7 @@ $hero_image_url = wp_get_attachment_image_url($hero_image, 'full');
                         <?php echo wpautop(esc_html($description)); ?>
 
                         <?php if (!empty($button['url']) && !empty($button['title'])) : ?>
-                            <a class="button button-accent" href="<?php echo esc_url($button['url']); ?>">
+                            <a class="button button-primary" href="<?php echo esc_url($button['url']); ?>">
                                 <?php echo esc_html($button['title']); ?>
                             </a>
                         <?php endif; ?>
@@ -99,6 +115,62 @@ $hero_image_url = wp_get_attachment_image_url($hero_image, 'full');
             </button>
         </div>
     </div>
+    <section class="home-activities"
+        <?php if ($activities_image_url) : ?>
+        style="<?php echo esc_attr('background-image: url("' . esc_url_raw($activities_image_url) . '");'); ?>"
+        <?php endif; ?>>
+
+        <div class="home-activities__content">
+            <h2><?php echo esc_html($activities_heading); ?></h2>
+
+            <?php echo wpautop(esc_html($activities_description)); ?>
+
+            <?php if (!empty($activities_button['url']) && !empty($activities_button['title'])) : ?>
+                <a class="button button-accent" href="<?php echo esc_url($activities_button['url']); ?>">
+                    <?php echo esc_html($activities_button['title']); ?>
+                </a>
+            <?php endif; ?>
+        </div>
+
+    </section>
+
+    <section class="home-news">
+        <div class="home-news__intro">
+            <h2><?php echo esc_html($news_heading); ?></h2>
+
+            <?php echo wpautop(esc_html($news_intro)); ?>
+        </div>
+
+        <div class="home-news__list">
+            <div class="home-news__container">
+
+                <?php foreach ($news_posts as $news_post) : ?>
+
+                    <article class="home-news__item">
+
+                        <?php echo get_the_post_thumbnail(
+                            $news_post,
+                            'medium_large',
+                            ['class' => 'home-news__image']
+                        ); ?>
+
+                        <div class="home-news__content">
+                            <h3><?php echo esc_html(get_the_title($news_post)); ?></h3>
+
+                            <?php echo wpautop(esc_html(get_the_excerpt($news_post))); ?>
+
+                            <a class="button button-primary" href="<?php echo esc_url(get_permalink($news_post)); ?>">
+                                Läs inlägget
+                            </a>
+                        </div>
+
+                    </article>
+
+                <?php endforeach; ?>
+
+            </div>
+        </div>
+    </section>
 
 </main>
 
