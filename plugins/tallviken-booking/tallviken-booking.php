@@ -20,9 +20,17 @@ add_action('admin_menu', function () {
         'dashicons-admin-page',
         3
     );
+    add_submenu_page(
+        'tallviken-content',
+        'Redigera startsidan',
+        'Startsida',
+        'manage_options',
+        'tallviken-content',
+        'tallviken_content_page'
+    );
 
     add_action('load-' . $hook, 'tallviken_prepare_content_form');
-});
+}, 9);
 
 // Prepare ACF form
 function tallviken_prepare_content_form()
@@ -68,3 +76,25 @@ function tallviken_content_page()
 
 <?php
 }
+
+// Register promotional cards
+add_action('init', function () {
+    register_post_type('tallviken_puff', [
+        'labels' => [
+            'name' => 'Puffar',
+            'singular_name' => 'Puff',
+            'add_new' => 'Lägg till puff',
+            'add_new_item' => 'Skapa ny puff',
+            'edit_item' => 'Redigera puff'
+        ],
+        'public' => false,
+        'show_ui' => true,
+        'show_in_menu' => 'tallviken-content',
+        'show_in_rest' => false,
+        'supports' => ['title'],
+        'has_archive' => false,
+        'rewrite' => false
+    ]);
+});
+
+require_once __DIR__ . '/includes/admin-puffs.php';

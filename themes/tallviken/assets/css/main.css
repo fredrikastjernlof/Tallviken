@@ -299,8 +299,19 @@ h4 {
 
 @media (max-width: 768px) {
   .hero {
-    min-height: 65vh;
+    min-height: 45vh;
     background-attachment: scroll;
+  }
+  .hero-content {
+    width: min(100%, 16rem);
+    padding: 1.5rem;
+    gap: 1rem;
+  }
+  .hero-content .hero-tagline {
+    font-size: 1.1rem;
+  }
+  .hero-logo {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -323,6 +334,120 @@ h4 {
   margin-top: 1rem;
 }
 
+.home-puffs {
+  background-color: #152A38;
+  color: #D6CFB9;
+  padding: 3rem 1.5rem;
+}
+.home-puffs__container {
+  max-width: 65rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+
+.home-puff {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  text-align: center;
+}
+.home-puff__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.home-puff__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  border: 3px solid currentColor;
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+}
+.home-puff h2::after {
+  content: "";
+  display: block;
+  width: 5rem;
+  height: 3px;
+  background-color: currentColor;
+  margin: 1rem auto 0;
+}
+.home-puff a {
+  margin-top: auto;
+}
+
+@media (max-width: 768px) {
+  .home-puffs__container {
+    display: flex;
+    max-width: 22rem;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .home-puffs__container::-webkit-scrollbar {
+    display: none;
+  }
+  .home-puff {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+}
+.home-puffs__controls {
+  display: none;
+  max-width: 22rem;
+  margin: 1.5rem auto 0;
+}
+.home-puffs__controls button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.home-puffs__controls button span {
+  width: 2rem;
+  height: 2rem;
+  background-color: currentColor;
+  mask: url("../images/icons/arrow-right.svg") center / contain no-repeat;
+}
+.home-puffs__controls .puff-prev span {
+  transform: rotate(180deg);
+}
+
+.home-puffs__dots {
+  display: flex;
+  gap: 0.5rem;
+}
+.home-puffs__dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.4;
+}
+.home-puffs__dots span.is-active {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .home-puffs__controls:not([hidden]) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
 body {
   background-color: #E4E5DB;
 }

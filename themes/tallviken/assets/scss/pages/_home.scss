@@ -5,7 +5,6 @@
     display: grid;
     place-items: center;
     padding: v.$spacing-md;
-
     background-image: url('../images/hero.webp');
     background-size: cover;
     background-position: center;
@@ -18,13 +17,11 @@
     border-radius: 50%;
     background-color: rgba(v.$color-accent, 0.8);
     color: v.$color-text-light;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: v.$spacing-md;
-
     padding: clamp(1.5rem, 5vw, 3rem);
     text-align: center;
 
@@ -39,8 +36,22 @@
 
 @media (max-width: 768px) {
     .hero {
-        min-height: 65vh;
+        min-height: 45vh;
         background-attachment: scroll;
+    }
+
+    .hero-content {
+        width: min(100%, 16rem);
+        padding: 1.5rem;
+        gap: 1rem;
+
+        .hero-tagline {
+            font-size: 1.1rem;
+        }
+    }
+
+    .hero-logo {
+        display: none;
     }
 }
 
@@ -65,5 +76,133 @@
 
     p+p {
         margin-top: 1rem;
+    }
+}
+
+.home-puffs {
+    background-color: v.$color-primary;
+    color: v.$color-text-light;
+    padding: 3rem 1.5rem;
+
+    &__container {
+        max-width: 65rem;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2.5rem;
+    }
+}
+
+.home-puff {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+
+    &__image {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    &__content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        border: 3px solid currentColor;
+        border-radius: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    h2::after {
+        content: "";
+        display: block;
+        width: 5rem;
+        height: 3px;
+        background-color: currentColor;
+        margin: 1rem auto 0;
+    }
+
+    a {
+        margin-top: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .home-puffs__container {
+        display: flex;
+        max-width: 22rem;
+        gap: 1.5rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .home-puff {
+        flex: 0 0 100%;
+        min-width: 0;
+        scroll-snap-align: start;
+    }
+}
+
+.home-puffs__controls {
+    display: none;
+    max-width: 22rem;
+    margin: 1.5rem auto 0;
+
+    button {
+        display: grid;
+        place-items: center;
+        width: 3rem;
+        height: 3rem;
+        border: 0;
+        background: none;
+        color: inherit;
+        cursor: pointer;
+
+        span {
+            width: 2rem;
+            height: 2rem;
+            background-color: currentColor;
+            mask: url("../images/icons/arrow-right.svg") center / contain no-repeat;
+        }
+    }
+
+    .puff-prev span {
+        transform: rotate(180deg);
+    }
+}
+
+.home-puffs__dots {
+    display: flex;
+    gap: 0.5rem;
+
+    span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: currentColor;
+        opacity: 0.4;
+
+        &.is-active {
+            opacity: 1;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .home-puffs__controls:not([hidden]) {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
     }
 }

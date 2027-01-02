@@ -12,6 +12,16 @@ function tallviken_enqueue_assets()
         [],
         filemtime(get_template_directory() . '/assets/css/main.css')
     );
+
+    if (is_front_page()) {
+        wp_enqueue_script(
+            'tallviken-puffs',
+            get_template_directory_uri() . '/assets/js/puffs.js',
+            [],
+            filemtime(get_template_directory() . '/assets/js/puffs.js'),
+            true
+        );
+    }
 }
 
 add_action('wp_enqueue_scripts', 'tallviken_enqueue_assets');
