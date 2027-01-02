@@ -1,0 +1,108 @@
+.tallviken-admin {
+  max-width: 65rem;
+  color: #152A38;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+.tallviken-admin h1 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+.tallviken-admin .acf-form-fields {
+  background-color: transparent;
+  border: 0;
+}
+.tallviken-admin .acf-form-fields > .acf-field {
+  background-color: #E4E5DB;
+  padding: 1.5rem;
+  margin: 0;
+  border: 3px solid #D6CFB9;
+  border-top: 0;
+  border-bottom: 0;
+}
+.tallviken-admin .acf-form-fields > .acf-field-message {
+  background-color: #152A38;
+  color: #D6CFB9;
+  border-top: 3px solid #D6CFB9;
+  border-radius: 0.75rem 0.75rem 0 0;
+  margin-top: 2rem;
+}
+.tallviken-admin .acf-form-fields > .acf-field-message .acf-label label {
+  font-size: 1.4rem;
+  color: #D6CFB9;
+}
+.tallviken-admin .acf-form-fields > .acf-field-message p {
+  color: #D6CFB9;
+}
+.tallviken-admin .acf-form-fields > .acf-field:first-child {
+  margin-top: 0;
+  border-top: 3px solid #D6CFB9;
+  border-radius: 0.75rem 0.75rem 0 0;
+}
+.tallviken-admin .acf-form-fields > .acf-field:has(+ .acf-field-message),
+.tallviken-admin .acf-form-fields > .acf-field:last-child {
+  border-bottom: 3px solid #D6CFB9;
+  border-radius: 0 0 0.75rem 0.75rem;
+}
+.tallviken-admin .acf-label label {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+.tallviken-admin .acf-input input[type=text],
+.tallviken-admin .acf-input input[type=number],
+.tallviken-admin .acf-input input[type=email],
+.tallviken-admin .acf-input input[type=url],
+.tallviken-admin .acf-input textarea,
+.tallviken-admin .acf-input select,
+.tallviken-admin .acf-input .select2-selection {
+  border: 1px solid #2F5241;
+  border-radius: 0.5rem;
+  height: 2.5rem;
+  padding: 0;
+}
+.tallviken-admin .acf-input input[type=text] .select2-selection__rendered,
+.tallviken-admin .acf-input input[type=number] .select2-selection__rendered,
+.tallviken-admin .acf-input input[type=email] .select2-selection__rendered,
+.tallviken-admin .acf-input input[type=url] .select2-selection__rendered,
+.tallviken-admin .acf-input textarea .select2-selection__rendered,
+.tallviken-admin .acf-input select .select2-selection__rendered,
+.tallviken-admin .acf-input .select2-selection .select2-selection__rendered {
+  line-height: 2.5rem;
+  padding-left: 0.75rem;
+}
+.tallviken-admin .acf-input input[type=text] .select2-selection__arrow,
+.tallviken-admin .acf-input input[type=number] .select2-selection__arrow,
+.tallviken-admin .acf-input input[type=email] .select2-selection__arrow,
+.tallviken-admin .acf-input input[type=url] .select2-selection__arrow,
+.tallviken-admin .acf-input textarea .select2-selection__arrow,
+.tallviken-admin .acf-input select .select2-selection__arrow,
+.tallviken-admin .acf-input .select2-selection .select2-selection__arrow {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.tallviken-admin .acf-input textarea {
+  width: 100%;
+  min-height: 8rem;
+  box-sizing: border-box;
+  padding: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  border: 1px solid #2F5241;
+  border-radius: 0.5rem;
+  resize: vertical;
+}
+.tallviken-admin .acf-form-submit {
+  margin-top: 2rem;
+}
+.tallviken-admin .acf-form-submit .acf-button.button-primary {
+  background-color: #152A38;
+  color: #D6CFB9;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+}
+.tallviken-admin .acf-form-submit .acf-button.button-primary:hover {
+  background-color: #2F5241;
+}
+
+/*# sourceMappingURL=admin.css.map */

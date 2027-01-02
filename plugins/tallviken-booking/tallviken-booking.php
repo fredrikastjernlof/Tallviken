@@ -60,7 +60,6 @@ function tallviken_content_page()
 
     <div class="wrap tallviken-admin">
         <h1>Redigera startsidan</h1>
-        <h2>Hero</h2>
 
         <?php
         acf_form([
@@ -98,3 +97,22 @@ add_action('init', function () {
 });
 
 require_once __DIR__ . '/includes/admin-puffs.php';
+
+// Enqueue custom administration styles
+add_action('admin_enqueue_scripts', function () {
+    $pages = [
+        'tallviken-content',
+        'tallviken-puff-form'
+    ];
+
+    if (!in_array($_GET['page'] ?? '', $pages, true)) {
+        return;
+    }
+
+    wp_enqueue_style(
+        'tallviken-admin',
+        plugin_dir_url(__FILE__) . 'assets/css/admin.css',
+        [],
+        filemtime(__DIR__ . '/assets/css/admin.css')
+    );
+});
